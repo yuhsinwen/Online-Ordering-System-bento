@@ -3105,6 +3105,11 @@ customer.decorate=(id,layer,n,trail,context)=>{customerLayoutPolish(id,layer,n,t
 merchant.decorate=(id,layer,n,trail,context)=>{merchantLayoutPolish(id,layer,n,trail,context);expandText('merchant',id,layer,n);};
 
 if(!Number(c(1577)))cset(1595,0);
+const urlView=new URLSearchParams(location.search).get('view');
+if(urlView==='customer'||urlView==='merchant'||urlView==='both'){
+  document.body.dataset.view=urlView;
+  for(const control of document.querySelectorAll('.top button'))control.setAttribute('aria-pressed',String(control.dataset.view===urlView));
+}
 merchant.render();customer.render();
 </script>
 </body></html>
